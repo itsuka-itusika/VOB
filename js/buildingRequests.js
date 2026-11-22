@@ -7,7 +7,7 @@ import {
 } from "./data/buildingRequestData.js";
 import { getToneLookupKeys, resolveDialogueTone } from "./data/dialogue/toneProfiles.js";
 import { applyPortraitToElement } from "./data/portraitAtlas.js";
-import { DEFAULT_PORTRAIT_KEY } from "./data/portraitPaths.js";
+import { DEFAULT_PORTRAIT_KEY, getPortraitAgeTrait } from "./data/portraitPaths.js";
 import { addDivineMight } from "./divineMight.js";
 import { getCaptives } from "./captives.js";
 import { getRelationshipEntries } from "./relationships.js";
@@ -77,6 +77,7 @@ export function normalizeBuildingRequestState(source = null) {
     requesterBodySex: String(source.requesterBodySex || ""),
     requesterBodyAge: normalizeOptionalNumber(source.requesterBodyAge),
     requesterPortraitFile: String(source.requesterPortraitFile || DEFAULT_PORTRAIT_KEY),
+    requesterPortraitAgeTrait: String(source.requesterPortraitAgeTrait || ""),
     line: String(source.line || `村に${definition?.name || buildingId}がほしいです。`),
     monthsLeft: Math.min(monthsLeft, BUILDING_REQUEST_DURATION_MONTHS)
   };
@@ -131,6 +132,7 @@ export function tryStartBuildingRequest(village, buildings) {
     requesterBodySex: match.person.bodySex || "",
     requesterBodyAge: Number(match.person.bodyAge) || null,
     requesterPortraitFile: match.person.portraitFile || DEFAULT_PORTRAIT_KEY,
+    requesterPortraitAgeTrait: getPortraitAgeTrait(match.person),
     line,
     monthsLeft: BUILDING_REQUEST_DURATION_MONTHS
   };
@@ -469,6 +471,7 @@ function createBuildingRequestCompletionState(request, requester) {
     requesterBodySex: requester?.bodySex || normalized.requesterBodySex || "不明",
     requesterBodyAge: requesterBodyAge == null ? normalized.requesterBodyAge : requesterBodyAge,
     requesterPortraitFile: requester?.portraitFile || normalized.requesterPortraitFile || DEFAULT_PORTRAIT_KEY,
+    requesterPortraitAgeTrait: requester ? getPortraitAgeTrait(requester) : normalized.requesterPortraitAgeTrait,
     completionLine: getBuildingRequestCompletionLine(normalized, requester)
   };
 }
@@ -510,7 +513,8 @@ function renderBuildingRequestModal(request) {
   const portrait = document.createElement("div");
   applyPortraitToElement(portrait, {
     name: request.requesterName,
-    portraitFile: request.requesterPortraitFile
+    portraitFile: request.requesterPortraitFile,
+    bodyTraits: [request.requesterPortraitAgeTrait].filter(Boolean)
   });
   portraitArea.appendChild(portrait);
 
@@ -581,7 +585,8 @@ function renderBuildingRequestCompleteModal(completion) {
   const portrait = document.createElement("div");
   applyPortraitToElement(portrait, {
     name: completion.requesterName,
-    portraitFile: completion.requesterPortraitFile
+    portraitFile: completion.requesterPortraitFile,
+    bodyTraits: [completion.requesterPortraitAgeTrait].filter(Boolean)
   });
   portraitArea.appendChild(portrait);
 

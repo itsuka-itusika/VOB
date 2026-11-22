@@ -255,6 +255,15 @@ export function getPortraitAssetPath(value) {
   return `${PORTRAIT_ROOT}/${folder}/${key}`;
 }
 
+// 顔の年齢差分を決める肉体特性。要望・願望のように顔だけを記録しておく場面で、肖像と一緒に残す。
+const PORTRAIT_AGE_TRAITS = ["赤子", "幼児", "老人"];
+
+/** 顔の年齢差分を決める肉体特性を1つ返す。なければ空文字。 */
+export function getPortraitAgeTrait(character) {
+  const bodyTraits = Array.isArray(character?.bodyTraits) ? character.bodyTraits : [];
+  return PORTRAIT_AGE_TRAITS.find(trait => bodyTraits.includes(trait)) || "";
+}
+
 function getBodyAgePortraitVariant(character) {
   const bodyTraits = Array.isArray(character?.bodyTraits) ? character.bodyTraits : [];
   if (bodyTraits.includes("赤子")) return "";

@@ -158,7 +158,7 @@ export function closeElectionRecordModal() {
 
 function renderWishCard(wish, { active, index }) {
   const portraitHtml = getPortraitSpriteHtml(
-    { name: wish.requesterName, portraitFile: wish.requesterPortraitFile, bodyTraits: [] },
+    { name: wish.requesterName, portraitFile: wish.requesterPortraitFile, bodyTraits: [wish.requesterPortraitAgeTrait].filter(Boolean) },
     { size: 44, alt: wish.requesterName }
   );
   // 発生時のセリフが残っている願望だけ、顔から発生時のモーダルを開ける。

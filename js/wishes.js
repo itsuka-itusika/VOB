@@ -5,7 +5,7 @@ import {
   resolveWishLine
 } from "./data/wishData.js";
 import { applyPortraitToElement } from "./data/portraitAtlas.js";
-import { DEFAULT_PORTRAIT_KEY } from "./data/portraitPaths.js";
+import { DEFAULT_PORTRAIT_KEY, getPortraitAgeTrait } from "./data/portraitPaths.js";
 import { addDivineMight } from "./divineMight.js";
 import { getActiveVillagers } from "./domain/apocalypseRules.js";
 import { hasActiveBuildingFlag } from "./domain/buildingState.js";
@@ -136,6 +136,7 @@ export function normalizeWishState(source = null) {
     requesterBodySex: String(source.requesterBodySex || ""),
     requesterBodyAge: normalizeOptionalNumber(source.requesterBodyAge),
     requesterPortraitFile: String(source.requesterPortraitFile || DEFAULT_PORTRAIT_KEY),
+    requesterPortraitAgeTrait: String(source.requesterPortraitAgeTrait || ""),
     targetId,
     targetName,
     line: String(source.line || resolveWishLine(definition.startLine, context)),
@@ -207,6 +208,7 @@ export function normalizeWishLog(source) {
         requesterBodySex: String(entry?.requesterBodySex || ""),
         requesterBodyAge: normalizeOptionalNumber(entry?.requesterBodyAge),
         requesterPortraitFile: String(entry?.requesterPortraitFile || DEFAULT_PORTRAIT_KEY),
+        requesterPortraitAgeTrait: String(entry?.requesterPortraitAgeTrait || ""),
         line: String(entry?.line || ""),
         targetName: String(entry?.targetName || ""),
         outcome: ["achieved", "expired", "lost"].includes(entry?.outcome) ? entry.outcome : "expired",
@@ -230,6 +232,7 @@ function recordWishOutcome(village, wish, outcome) {
     requesterBodySex: wish.requesterBodySex || "",
     requesterBodyAge: wish.requesterBodyAge ?? null,
     requesterPortraitFile: wish.requesterPortraitFile || DEFAULT_PORTRAIT_KEY,
+    requesterPortraitAgeTrait: wish.requesterPortraitAgeTrait || "",
     // 台帳から発生時のモーダルを開き直すため、そのときのセリフも残す。
     line: wish.line || "",
     targetName: wish.targetName || "",
@@ -278,6 +281,7 @@ export function tryStartWish(village) {
     requesterBodySex: requester.bodySex || "",
     requesterBodyAge: normalizeOptionalNumber(requester.bodyAge),
     requesterPortraitFile: requester.portraitFile || DEFAULT_PORTRAIT_KEY,
+    requesterPortraitAgeTrait: getPortraitAgeTrait(requester),
     targetId: target?.id ?? null,
     targetName,
     line: resolveWishLine(definition.startLine, { requester, targetName }, requester, "start"),
@@ -649,6 +653,7 @@ export function openWishStartModal(source, { detailText = "" } = {}) {
     requesterBodySex: String(source.requesterBodySex || ""),
     requesterBodyAge: normalizeOptionalNumber(source.requesterBodyAge),
     requesterPortraitFile: String(source.requesterPortraitFile || DEFAULT_PORTRAIT_KEY),
+    requesterPortraitAgeTrait: String(source.requesterPortraitAgeTrait || ""),
     targetName: String(source.targetName || ""),
     monthsLeft: Math.floor(Number(source.monthsLeft)) || 0,
     line,
@@ -666,7 +671,8 @@ function showWishCompletionModal(wish, requester) {
     requesterRace: requester?.race || wish.requesterRace,
     requesterBodySex: requester?.bodySex || wish.requesterBodySex,
     requesterBodyAge: normalizeOptionalNumber(requester?.bodyAge) ?? wish.requesterBodyAge,
-    requesterPortraitFile: requester?.portraitFile || wish.requesterPortraitFile
+    requesterPortraitFile: requester?.portraitFile || wish.requesterPortraitFile,
+    requesterPortraitAgeTrait: requester ? getPortraitAgeTrait(requester) : wish.requesterPortraitAgeTrait
   };
   closeModal(WISH_COMPLETE_OVERLAY_ID, WISH_COMPLETE_MODAL_ID);
   showPendingWishModalWhenReady();
@@ -715,7 +721,8 @@ function renderWishModal(wish, isCompletion) {
   const portrait = document.createElement("div");
   applyPortraitToElement(portrait, {
     name: wish.requesterName,
-    portraitFile: wish.requesterPortraitFile
+    portraitFile: wish.requesterPortraitFile,
+    bodyTraits: [wish.requesterPortraitAgeTrait].filter(Boolean)
   });
   portraitArea.appendChild(portrait);
 

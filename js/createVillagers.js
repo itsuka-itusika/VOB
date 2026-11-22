@@ -246,7 +246,6 @@ const RARE_VISITOR_TYPES = [
     type: "アラクニド",
     weight: 1,
     implemented: true,
-    uniqueRace: true,
     visitor: {
       type: "アラクニド",
       displayType: "旅人",
@@ -1256,24 +1255,14 @@ export function assignHobby(v) {
 /**
  * 重み付き抽選で訪問者タイプを選択
  */
-function hasRaceInVillage(village, race) {
-  const people = [
-    ...(Array.isArray(village?.villagers) ? village.villagers : []),
-    ...(Array.isArray(village?.visitors) ? village.visitors : [])
-  ];
-  return people.some(person => person?.race === race);
-}
-
 function getRareVisitorWeight(entry, village = null) {
   if (!entry.implemented) return 0;
-  if (entry.uniqueRace && hasRaceInVillage(village, entry.type)) return 0;
   return entry.weight;
 }
 
 /**
  * 稀人の奇跡などで、その種族を名指しで呼べるか。
- * 同族制限を持つ種族は、村や訪問者に同族がいる間は呼べない。
- * RARE_VISITOR_TYPES の外にいる種族（エクイナ・サテュロス・メナド）は制限なし。
+ * RARE_VISITOR_TYPES の外にいる種族（エクイナ・サテュロス・メナド・妖精・ゴーゴン）はいつでも呼べる。
  */
 export function isRareVisitorTypeAvailable(type, village = null) {
   const entry = RARE_VISITOR_TYPES.find(item => item.type === type);

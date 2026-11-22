@@ -1462,7 +1462,7 @@ const RARE_GUEST_MIRACLE_TYPES = [
 ];
 
 function rareGuestMiracle(v) {
-  // 呼べない種族（同族制限に掛かるもの）は外したうえで等確率に選ぶ。
+  // 呼べない種族（未実装のもの）は外したうえで等確率に選ぶ。
   const types = RARE_GUEST_MIRACLE_TYPES.filter(type => isRareVisitorTypeAvailable(type, v));
   const type = types[Math.floor(Math.random() * types.length)];
   const existingNames = [
