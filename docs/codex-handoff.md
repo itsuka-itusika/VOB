@@ -5,9 +5,9 @@
 ## 1. 前提
 
 - リポジトリ: https://github.com/itsuka-itusika/VOB
-- 作業ブランチ: `codex/vob-next`。コミットとプッシュは常にこのブランチへ行う。プルリクエストはユーザーに頼まれたときだけ作る。
+- 作業ブランチ: `main`（2026/11/27 に `codex/vob-next` から変更）。コミットとプッシュは常に `main` へ直接行う。プルリクエストはユーザーに頼まれたときだけ作る。
 - 現在の版: `ver.1.031`（`index.html` のタイトルにだけ書かれている）
-- 作業を始める前に `git fetch origin` と `git pull --ff-only origin codex/vob-next` で最新を取る。ユーザー自身や別のエージェントも同じブランチへプッシュしている。
+- 作業を始める前に `git fetch origin` と `git pull --ff-only origin main` で最新を取る。ユーザー自身や別のエージェントも同じブランチへプッシュしている。
 - 最近のコミットは `feat:` / `fix:` / `docs:` の接頭辞を付けた日本語の件名が多い。
 
 ## 2. 進め方の方針（ユーザーとのやり取りで固まったもの）
