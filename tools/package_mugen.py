@@ -16,8 +16,8 @@ from package_itch import INDEX_PATH, REPO_ROOT, build_zip, collect_files, print_
 # 配布ファイル名に入れる版は、本体のタイトル表記から読む。版を上げるときは index.html を直す。
 VERSION_PATTERN = re.compile(r"ver\.\d+(?:\.\d+)*")
 # 同梱するプレイヤー向けの説明。ゲーム内のメニューからは開けないため、zipへ入れる。
-# 配布先では未プレイの人が先に読むため、終盤の内容を伏せた版を Readme.txt として入れる。
-README_SOURCE = Path("Readme_mugen.txt")
+# Readme.txt は、未プレイの人が先に読む前提でネタバレを伏せて書いている。
+README_SOURCE = Path("Readme.txt")
 README_IN_ZIP = "Readme.txt"
 
 
