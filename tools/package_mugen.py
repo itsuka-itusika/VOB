@@ -16,9 +16,8 @@ from package_itch import INDEX_PATH, REPO_ROOT, build_zip, collect_files, print_
 # 配布ファイル名に入れる版は、本体のタイトル表記から読む。版を上げるときは index.html を直す。
 VERSION_PATTERN = re.compile(r"ver\.\d+(?:\.\d+)*")
 # 同梱するプレイヤー向けの説明。ゲーム内のメニューからは開けないため、zipへ入れる。
-# Readme.txt は、未プレイの人が先に読む前提でネタバレを伏せて書いている。
-README_SOURCE = Path("Readme.txt")
-README_IN_ZIP = "Readme.txt"
+# Readme.txt は、未プレイの人が先に読む前提でネタバレを伏せて書いている。Readme_en.txt はその英語版。
+README_FILES = (Path("Readme.txt"), Path("Readme_en.txt"))
 
 
 def read_display_version() -> str:
@@ -35,14 +34,17 @@ def default_output(include_images: bool) -> Path:
 
 
 def package(output_path: Path, include_images: bool = True) -> None:
-    readme_path = REPO_ROOT / README_SOURCE
-    if not readme_path.is_file():
-        raise RuntimeError(f"{README_SOURCE} が見つかりません")
+    readmes = {}
+    for readme in README_FILES:
+        readme_path = REPO_ROOT / readme
+        if not readme_path.is_file():
+            raise RuntimeError(f"{readme} が見つかりません")
+        readmes[readme.name] = readme_path.read_text(encoding="utf-8")
 
     files = collect_files(include_images)
-    build_zip(files, output_path, extra_texts={README_IN_ZIP: readme_path.read_text(encoding="utf-8")})
-    print_summary(files, output_path, include_images, extra_count=1)
-    print(f"Readme: {README_SOURCE} -> {README_IN_ZIP}")
+    build_zip(files, output_path, extra_texts=readmes)
+    print_summary(files, output_path, include_images, extra_count=len(readmes))
+    print(f"Readme: {', '.join(readmes)}")
     print(f"Version: {read_display_version()}")
 
 
