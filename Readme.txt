@@ -203,6 +203,7 @@ localStorageへのローカル保存と、JSONファイルでの保存・読込�
 作者：いつしか
 メール：itsusika@gmail.com
 X（旧Twitter）：@Itsuka_itsusika
+配布ページ（フリーゲーム夢現）：https://freegame-mugen.jp/simulation/game_15497.html
 
 
 更新履歴
