@@ -3,7 +3,7 @@
 この文書は、`Village of Bacchus` を英語へ翻訳するときの判断基準です。人の翻訳者にも、AI の翻訳者にも同じ内容で渡します。
 
 - 状態: **下書き**。用語集の訳語はすべて案で、ローカライズ担当者の確認を経ていない。
-- 基準の版: ver.1.05（`codex/vob-next` の 2026年12月時点）。
+- 基準の版: ver.1.05（`main` の 2026年12月時点）。
 - 第13節「未決定事項」が残っている間は、その項目に関わる箇所を訳す前に、ローカライズ担当者へ確認する。
 
 あわせて読む文書:
@@ -11,6 +11,7 @@
 - `WORLDVIEW.md`: 世界観、固有の語、現実の宗教名を避ける方針。
 - `DIALOGUE_RULES.md`: 口調キーと、セリフを書くときの基準。
 - `js/data/dictionaryData.js`: 用語辞典。用語の意味を確かめるときの原本。
+- `Readme_en.txt`: 説明書の英語版。ここで使っている訳語は確定扱いとし、ゲーム本体の訳もそれに揃える（第9節）。
 
 ## 0. 優先順位
 
@@ -30,7 +31,8 @@
 - `js/data/dictionaryData.js` の説明文。
 - ロジックのファイル（`js/*.js`）に直接書かれている、画面やログに出る文。
 - `index.html` の表示文。
-- 配布用の説明書（`Readme_mugen.txt`）。
+
+説明書（`Readme.txt`）には、すでに英語版の `Readme_en.txt` がある。新しく訳し直すのではなく、ゲーム本体の訳語と食い違わないよう、両方を揃える。
 
 訳さないもの:
 
@@ -163,14 +165,40 @@
 
 ## 9. 用語集（案）
 
-すべて案。ローカライズ担当者の確認後に「確定」へ移す。
+9.0 の語は確定、9.1 以降はすべて案。案の語は、ローカライズ担当者の確認後に 9.0 へ移す。
+
+### 9.0 確定（`Readme_en.txt` で使用済み）
+
+説明書の英語版で、すでにこの訳語を使っている。ゲーム本体もこれに揃える。
+
+| 原文 | 英語 |
+| --- | --- |
+| 魔素 | mana |
+| 体力 / メンタル / 幸福度 | Stamina / Mental / Happiness |
+| 筋力 / 耐久 / 器用 / 魔力 / 魅力 | Strength / Endurance / Dexterity / Magic / Charm |
+| 知力 / 勤勉 / 倫理 / 勇気 / 好色 | Intelligence / Diligence / Ethics / Courage / Lust |
+| 肉体性別 / 精神性別 | body sex / mind sex |
+| 秘宝 | treasure |
+| 交換の奇跡 / 交換の奇跡・強 | Miracle of Exchange / Greater Miracle of Exchange |
+| 癒しの奇跡 / 酒杯の奇跡 / 宴会の奇跡 / 狂宴の奇跡 | Healing / Wine Cup / Banquet / Revelry（いずれも「〜 miracle」の形で使う） |
+| 巫女 / 太陽の巫女 | Shrine maiden / Sun Shrine Maiden |
+| 神官・シスター | Priest / Sister |
+| 不殺 / 文明忌避 / 狂信 / 酒豪 / 繊細な指 | No Killing / Shuns Civilization / Fanatic / Heavy Drinker / Delicate Fingers |
+| 村史 / 個人記録 / 家系図 / 台帳 | village chronicle / personal record / Family Tree / ledger |
+| 用語検索 | glossary search |
+| 作戦会議 / 迎撃開始 | War Council / Start Defense |
+| 迎撃 / 籠城 / 射撃 / 火砲 / 罠作成 | Intercept / Hold Out / Shoot / Cannon / Trap Making |
+| 営倉 / 牢獄 / 櫓 / 木柵 / 魔導工廠 | guardhouse / prison / watchtower / wooden palisade / magic arsenal |
+| 虜囚 / 荒廃 | Imprisoned / ruin |
+| 自動割り振り / 固定 | Auto-assign / Lock |
+
+行動（仕事）の名前も `Readme_en.txt` の「Action aptitudes」の表（Farming、Hunting、Foraging、Piecework など）に揃える。
 
 ### 9.1 資源と仕組み
 
 | 原文 | 英語（案） |
 | --- | --- |
 | 食料 / 資材 / 資金 | Food / Materials / Funds |
-| 魔素 | Mana |
 | 神威 | Divine Might |
 | 技術 / 治安 / 名声 | Tech / Security / Fame |
 | 規模 | Village Scale |
@@ -181,9 +209,8 @@
 | 豊かな村 | Rich Village |
 | 繁栄した郷村 | Prosperous Township |
 | 自治集落 | Autonomous Settlement |
-| 秘宝 | Relic |
 | 奇跡 | Miracle |
-| 村史 / 個人記録 / 過去帳 | Village Chronicle / Personal Record / Register of the Departed |
+| 過去帳 | Register of the Departed |
 
 規模称号の英語は、画像のファイル名（`images/village-scale-0X-*.webp`）の英語と揃うよう選んである。
 
@@ -197,7 +224,7 @@
 | 聖征 / 聖征軍 / 聖征騎士団 | Holy Campaign / Holy Host / Knights of the Holy Campaign |
 | 巡礼騎士団 | Pilgrim Knights |
 | 聖騎士 / 聖女 | Holy Knight / Holy Maiden |
-| 礼拝堂 / 神官 / シスター / 巫女 | Chapel / Priest / Sister / Priestess |
+| 礼拝堂 | Chapel |
 | 復活祭 | Festival of Rising |
 | 夏至祭 / 収穫祭 / 星霜祭 / 新年祭 | Midsummer Festival / Harvest Festival / Starfrost Festival / New Year Festival |
 
@@ -217,14 +244,14 @@
 
 ### 9.4 奇跡
 
+交換・癒し・酒杯・宴会・狂宴の奇跡は 9.0 で確定している。
+
 | 原文 | 英語（案） |
 | --- | --- |
-| 交換の奇跡 / 交換の奇跡・強 | Miracle of Exchange / Greater Miracle of Exchange |
 | 豊穣の奇跡 | Miracle of Abundance |
 | マナの奇跡 | （第13節で決める） |
 | クピドの奇跡 | Miracle of Cupid |
-| 宴会の奇跡 / 狂宴の奇跡 | Miracle of the Feast / Miracle of Revelry |
-| 癒しの奇跡 / 清拭の奇跡 / 酒杯の奇跡 | Miracle of Healing / Miracle of Cleansing / Miracle of the Goblet |
+| 清拭の奇跡 | Miracle of Cleansing |
 | 戦神の奇跡、火星の加護 | Miracle of the War God, Blessing of the Red Star |
 | 竈女神の奇跡 | Miracle of the Hearth Goddess |
 | 常春の奇跡 / 旅人の奇跡 / 出立の奇跡 | Miracle of Eternal Spring / Miracle of the Wayfarer / Miracle of Departure |
@@ -274,16 +301,16 @@
 | 原文 | 英語（案） |
 | --- | --- |
 | 光輪 / 飛行 / 神聖 | Halo / Flight / Sanctity |
-| 光合成 / 緑の指 / 不殺 | Photosynthesis / Green Fingers / Nonviolence |
+| 光合成 / 緑の指 | Photosynthesis / Green Fingers |
 | 精霊体 | Spirit Body |
 | 北風の加護 / 西風の加護 / 南風の加護 / 東風の加護 | Blessing of the North Wind / West Wind / South Wind / East Wind |
-| 月の巫女 / 太陽の巫女 / 梟の巫女 / 大地の巫女 | Moon Priestess / Sun Priestess / Owl Priestess / Earth Priestess |
+| 月の巫女 / 梟の巫女 / 大地の巫女 | Moon Shrine Maiden / Owl Shrine Maiden / Earth Shrine Maiden（9.0 の Sun Shrine Maiden に揃える） |
 | 石化 / 邪眼 / 蛇髪 | Petrification / Evil Eye / Serpent Hair |
 | 半人半馬 / 健脚 / 糸吐き | Half-Horse / Fleet-Footed / Silk Spinner |
 
 ## 10. ネタバレの方針
 
-夢現向けの説明書（`Readme_mugen.txt`）は、未プレイの人が先に読む前提で、終盤の内容（黙示録、黄金像、七つの災厄の後など）を伏せた版になっている。英語の説明書も同じ方針で訳し、伏せている内容を補わない。
+説明書（`Readme.txt` と英語版の `Readme_en.txt`）は、未プレイの人が先に読む前提で、終盤の内容（黙示録、黄金像、七つの災厄の後など）を伏せている。説明書を直すときも同じ方針を守り、伏せている内容を補わない。ゲーム本体の文は、この方針の対象外とする。
 
 ## 11. 画面への収まり
 
@@ -306,6 +333,7 @@
 | 人名 | 音を移すか、英語圏の名前に置き換えるか、そのまま使うか |
 | 《支配》以外の言語 | 英語以外の言語で Alignment をどう表記するか |
 | 性別で選ばれる呼び名 | 夫／妻などを、英語版でも肉体の性別で選ぶままにするか（第4節の6） |
+| 奇跡の名前の形 | `Readme_en.txt` は "Miracle of Exchange" と "the Healing and Wine Cup miracles" の二つの形を使っている。画面の奇跡名をどちらの形に統一するか |
 
 ## 14. 作業後の確認
 
