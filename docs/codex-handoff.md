@@ -5,9 +5,9 @@
 ## 1. 前提
 
 - リポジトリ: https://github.com/itsuka-itusika/VOB
-- 作業ブランチ: `codex/vob-next`。コミットとプッシュは常にこのブランチへ行う。プルリクエストはユーザーに頼まれたときだけ作る。
+- 作業ブランチ: `main`（2026/11/27 に `codex/vob-next` から変更）。コミットとプッシュは常に `main` へ直接行う。プルリクエストはユーザーに頼まれたときだけ作る。
 - 現在の版: `ver.1.031`（`index.html` のタイトルにだけ書かれている）
-- 作業を始める前に `git fetch origin` と `git pull --ff-only origin codex/vob-next` で最新を取る。ユーザー自身や別のエージェントも同じブランチへプッシュしている。
+- 作業を始める前に `git fetch origin` と `git pull --ff-only origin main` で最新を取る。ユーザー自身や別のエージェントも同じブランチへプッシュしている。
 - 最近のコミットは `feat:` / `fix:` / `docs:` の接頭辞を付けた日本語の件名が多い。
 
 ## 2. 進め方の方針（ユーザーとのやり取りで固まったもの）
@@ -72,8 +72,9 @@
 ### 版を上げる場合
 
 1. `index.html` のタイトルの `ver.x.xxx` を書き換える。版の表記はここ1か所だけにする。zip の作成ツールは、一致がちょうど1件でないと止まる。
-2. `Readme.txt` と `Readme_mugen.txt` の両方の「更新履歴」に、`2026/10/8 ver.1.021` の形で日付・版・変更点を足す。
-   - `Readme_mugen.txt` は、未プレイの人が先に読む前提で終盤の内容を伏せた版。同じ変更でも書き方を変えている（例：奴隷商人を「訪問者の種類を追加」と書く）。ネタバレになる名前や仕組みは書かない。
+2. `Readme.txt` と英語版 `Readme_en.txt` の「更新履歴」に、`2026/10/08 ver.1.021` の形で日付・版・変更点を足す。
+   - Readme はネタバレなし版の1本だけ（2026/11/27 に、終盤まで書いた版と夢現用の `Readme_mugen.txt` を統合）。未プレイの人が先に読む前提で、黙示録などエンドゲームの名前や仕組みは書かない。
+   - 文面の空気感は夢現の配布ページ（キャッチコピー、ゲームポイント、更新履歴）に合わせる。エンドゲームは「エンドゲーム後」と書く。配布ページの更新履歴と食い違いがあれば、配布ページ側を正とする。
    - 小さな修正を履歴に載せるかは、ユーザーに確認する。版を据え置いて zip だけ作り直す依頼もある。
 
 ### zip を作る
@@ -86,7 +87,7 @@ python tools/package_mugen.py --no-images
 
 - 出力先は `output/village-of-bacchus-mugen-v1.021-no-images.zip`。版の部分は `index.html` から読む。`output/` は `.gitignore` 済みなので、コミットしない。
 - これまでユーザーに渡してきたのは、画像を入れない `--no-images` 版。画像は受け取った側が `images/` フォルダを手で足す。`--no-images` を外すと画像込み（数十MB）になる。出力先は位置引数で変えられる。
-- zip の中身は `index.html`（Google Analytics の計測タグを外したもの）、`css/`、`js/`、`Readme_mugen.txt` を `Readme.txt` に名前を変えたもの。ゲームから読まない `js/data/dialogue/basicConversationLines.js` は除外される。
+- zip の中身は `index.html`（Google Analytics の計測タグを外したもの）、`css/`、`js/`、`Readme.txt` と英語版の `Readme_en.txt`。ゲームから読まない `js/data/dialogue/basicConversationLines.js` は除外される。
 - 作ったら展開して、次を確かめてから渡す。
   - タイトルの版表記
   - 今回の変更が入っていること（変えたファイルの中身を検索する）
