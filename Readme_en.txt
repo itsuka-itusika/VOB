@@ -6,7 +6,7 @@ Author      : Itsusika (いつしか)
 Genre       : Browser village-building SLG, no installation required
 Platform    : Web browser on PC (smartphone display is not supported)
 Age rating  : R-15
-Play time   : 5 hours or more to clear (complete through the endgame)
+Play time   : 5+ hours to clear (the game is complete, including the endgame)
 Download    : https://freegame-mugen.jp/simulation/game_15497.html
 Language    : The game itself is in Japanese only. This file gives the on-screen
               Japanese labels in parentheses so you can find them in the game.
@@ -50,7 +50,7 @@ and his wish to reclaim his power.
 - New Game (はじめから)
   Starts a new village after the opening.
 - Continue from local save (つづきから（ローカル読込）)
-  Resumes from data saved in your browser. Shows the saved year/month and the village's size title.
+  Resumes from data saved in your browser. Shows the saved year/month and the village's scale title.
   Not available if there is no save.
 - Continue from JSON (つづきから（json）)
   Resumes from data saved as a JSON file.
@@ -60,7 +60,7 @@ and his wish to reclaim his power.
   The mode cannot be changed after starting. The difficulty can be changed during play from "Change Settings" (設定変更) in the menu.
 
 ■ Opening
-The opening is a sequence of voices echoing over a dark screen, with lines shown a section at a time.
+In the opening, only a voice echoes over a darkened screen, and the lines are shown one section at a time.
 Advance by clicking (tapping) the screen or pressing Enter or Space.
 Press the small ">>スキップ" (Skip) at the lower left of the frame to go straight to the game at any time.
 You can watch it again later from "Watch Opening" (オープニングを見る) in the menu.
@@ -82,7 +82,7 @@ Use the glossary search at the bottom of the screen to look up unfamiliar terms.
 ■ Actions and auto-assign
 - "Auto-assign" (自動割り振り) sets everyone's actions at once, based on the village's stockpiles and each villager's aptitudes.
 - Set the button in a villager's action column to "Lock" (固定) to exclude that villager from auto-assign.
-- At the start of each month, a villager's action may temporarily switch to Rest or Leisure, depending on Stamina, Mental, and Diligence.
+- At the start of each month, a villager's action may temporarily switch to Rest (休養) or Leisure (余暇), depending on Stamina, Mental, and Diligence.
 
 ■ Villager list
 - The filters to the right of the header let you combine body sex, mind sex, race, and job selections,
@@ -134,9 +134,9 @@ The fine details of the numbers can also be checked in the glossary search at th
 Each action has aptitude stats that affect its results or recovery.
 Normal actions fall into three broad types of cost.
 
-  Physical  ... based on 24 Stamina and 12 Mental
-  Balanced  ... based on 18 Stamina and 18 Mental
-  Mental    ... based on 12 Stamina and 24 Mental
+  Physical     ... based on 24 Stamina and 12 Mental
+  Balanced     ... based on 18 Stamina and 18 Mental
+  Intellectual ... based on 12 Stamina and 24 Mental
 
 The actual Stamina cost is reduced mainly by Endurance, and the Mental cost by a mental stat that depends on the action.
 
@@ -145,17 +145,17 @@ The actual Stamina cost is reduced mainly by Endurance, and the Mental cost by a
   Fishing (漁)                          ... Endurance x Courage (Physical)
   Logging (伐採)                        ... Strength x Diligence (Physical)
   Foraging (採集)                       ... Dexterity x Intelligence (Balanced)
-  Piecework (内職)                      ... Dexterity x Diligence (Mental)
+  Piecework (内職)                      ... Dexterity x Diligence (Intellectual)
   Peddling / Apprentice (行商・丁稚)    ... Charm x Intelligence (Balanced)
-  Research / Assistant (研究・研究助手) ... Intelligence x Magic (Mental)
+  Research / Assistant (研究・研究助手) ... Intelligence x Magic (Intellectual)
   Guard (警備)                          ... Strength x Ethics (Physical)
   Nursing (看護)                        ... Magic x Ethics (Balanced)
   Poet (詩人)                           ... Charm x Intelligence (Balanced)
   Dancer (踊り子)                       ... Charm x Lust (Balanced)
-  Priest / Sister (神官・シスター)      ... Charm x Ethics (Mental)
+  Priest / Sister (神官・シスター)      ... Charm x Ethics (Intellectual)
   Massage, male body (あんま)           ... Strength x Intelligence (Balanced)
   Massage, female body (あんま)         ... Charm x Lust (Balanced)
-  Copying (写本)                        ... Endurance x Intelligence (Mental)
+  Copying (写本)                        ... Endurance x Intelligence (Intellectual)
   Alchemy (錬金術)                      ... Magic x Intelligence (Balanced)
   Weaving (機織り)                      ... Dexterity x Diligence (Balanced)
   Brewing (醸造)                        ... Magic x Endurance x Diligence (Balanced)
@@ -164,7 +164,7 @@ The actual Stamina cost is reduced mainly by Endurance, and the Mental cost by a
 
 - Children's actions such as "Play" (遊び) and "Helping" (お手伝い), and fixed actions such as "Cradle" (揺籃),
   "Recuperation" (療養), and "Deathbed" (臨終), are handled separately from the normal actions above.
-- Which children's actions are available depends not on the number for mental age but on the mental traits
+- Which children's actions are available depends not on the numerical mental age but on the mental traits
   Innocent (無垢), Budding (萌芽), Adolescent (思春期), and Immature (未成熟).
   While Immature, only Play and Rest are possible, and Recuperation takes priority when injured or ill.
 - Recuperation restores Stamina and Mental and cures injuries.
@@ -190,7 +190,7 @@ Hold Out (籠城) ... Front line. Unlocked by an active wooden palisade. Does no
                  When hit by a melee attack, counterattacks at half the power of a normal attack.
 
 Shoot (射撃) ... Middle line. Unlocked by an active watchtower. 1 middle-line slot per active watchtower, shared with Cannon.
-                 The watchtower limit rises with the village's stage of growth, up to 4 people.
+                 The number of watchtowers you can build rises with the village's growth, up to 4.
                  Damage = floor((Dexterity x Courage / 400) x 50 - target's Endurance x 1.2)
                  Takes no counterattacks, but damage taken in the middle line is x1.2.
 
@@ -228,10 +228,10 @@ As the village grows, the number and makeup of those who come against it change.
 
 ■ When the defense fails
 - The base damage is -10 public order and -30 villager Happiness; villagers' Stamina does not drop.
-  Damage to resources and buildings, and checks for critical condition, differ for each raid.
+  Damage to resources and buildings, and checks for serious injury, differ for each raid.
 - Only when you lose to a raid that causes building damage, one random active building is damaged.
   A damaged building has no effect, and can be repaired from the building screen.
-- In some high-danger raids, a critical-condition check is made on one villager at 0 Stamina when the raid ends.
+- In some high-danger raids, a serious-injury check is made on one villager at 0 Stamina when the raid ends.
 
 ■ Miracle of Exchange
 - The Miracle of Exchange chooses 2 people from villagers and captives; the Greater Miracle of Exchange chooses 2 from villagers, captives, visitors, and raiders. Their bodies are swapped.
@@ -319,7 +319,7 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 - Added more visitor types
 - Added entries to the keyword search
 2025/03/19
-- Fixed a bug where the Traveler miracle did not work
+- Fixed a bug where the Wayfarer miracle did not work
 - Adjusted stat growth rates for some actions
 2026/05/04
 - Fixed a bug where additional actions could not be continued
@@ -335,7 +335,7 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 2026/09/25 ver.1.01
 - Various bug fixes
 - Improved performance in villages with large populations
-- Fixed a bug where children were sometimes not born in polygamous marriages
+- Fixed a bug where children were sometimes not born when a villager had more than one spouse
 - Added lines spoken when an exchange happens
 - Added glossary entries for wolves and sphinxes
 - Added lines for the goblin, harpy, and sphinx speech styles
@@ -346,14 +346,14 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 - The "coworker" relationship now ends if two people have not worked together for 6 months or more
 
 2026/10/07 ver.1.02
-- Added Goblin Village mode (selectable in the opening's settings)
+- Added Goblin Village mode (selectable from Settings on the title screen)
 - In villages where at least half the villagers are goblins, visitors now react according to their personality and background
 - Added family trees (open from the "Family Tree" button in a personal record, or from the ledger)
 - Added the slave trader visitor
 - After the endgame, the limit on the number of houses is removed
 - Villagers can now become pregnant with a second child once their first child comes of age (mental age 16 or older)
 - Fixed child images not displaying for some non-human races
-- Further fixed a bug where children were sometimes not born in polygamous marriages
+- Further fixed a bug where children were sometimes not born when a villager had more than one spouse
 - Fixed a bug where pregnancy did not progress while a captive was pregnant
 - Fixed a bug where an unnamed newborn could be lost by the autosave in the month of birth
 - Fixed a bug where a pregnancy scheduled for the next month by a treasure could disappear
@@ -381,9 +381,9 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 2026/11/07 ver.1.04
 - Added new treasures
 - Added random events that give treasures
-- Certain treasures can now bring villagers into a game as starting villagers or visitors
+- Certain treasures now let villagers appear as starting villagers or visitors
 - After the endgame, the "Chaos Alchemy Kiln" can be built
-  The Chaos Alchemy Kiln consumes technology to craft treasures
+  The Chaos Alchemy Kiln consumes Tech to craft treasures
 - Added villager marks
 - Difficulty and autosave can now be changed during play
   Select it from the Save/Load/Help dropdown
