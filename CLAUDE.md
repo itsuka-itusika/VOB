@@ -54,7 +54,8 @@
 - `ARCHITECTURE.md`: ファイル分割、状態管理、ターン進行の構造。
 - `DIALOGUE_RULES.md`: 会話・セリフ追加時の判断基準。
 - `CODE_REVIEW.md`: レビュー時の観点と検証手順。
-- `GAME_GUIDE_JA.md` / `README.md` / `Readme.txt`: プレイヤー向け説明と背景設定。
+- `GAME_GUIDE_JA.md` / `Readme.txt`: プレイヤー向け説明と背景設定。
+- `README.md`: GitHub の入口。改造・翻訳する人向けの案内。`LICENSE.md` は `Readme.txt` と同じ利用規約。
 - `docs/dialogue-refactor-handoff.md`: 会話エンジンの詳細な引き継ぎ。
 - `docs/codex-handoff.md`: これまでの方針・注意点、検証のしかた、夢現用 zip の作り方の引き継ぎ。
 

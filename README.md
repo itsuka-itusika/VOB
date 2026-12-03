@@ -1,40 +1,83 @@
-1.1 仮タイトル<br>
-Village of Bacchus（仮）
+# ヴィレッジオブバッカス（Village of Bacchus）
 
-1.2. バックストーリー
-主人公は豊穣と混沌の神バッカス。<br>
-「新しき神」に敗れ、永い眠りについていた彼が目覚めたのは 小さな開拓村だった。<br>
-既に忘れ去られて久しく、神力も殆ど失われていた彼だったが<br>
-豊穣心としての本能と神の力を取り戻すため、<br>
-この地にある魔素を利用して奇跡を行使し、村の発展を手助けすることを決意する。<br>
+混沌の神バッカスとして村人の人生を導く、ブラウザの村作りSLGです。
 
-1.3. 序盤の進め方<br>
-起動時の画面では、「はじめから」、ローカル保存からの続行、JSON保存からの続行を選べます。<br>
-「はじめから」を選ぶとオープニングが始まります。スキップすればすぐにゲームへ進めます。<br>
-起動時の画面の「設定」では、モード（ノーマル／ゴブリン）と難易度を選べます。どちらも「はじめから」で開始する時に適用され、開始後は変更できません。ゴブリンモードでは、最初の村人が全員ゴブリンになります。<br>
-オープニングは暗転した画面に声が響く演出です。画面をクリック（タップ）するかEnter・スペースキーで読み進められます。台詞は区切りごとにまとめて表示されます。枠の左下にある小さな「>>スキップ」でいつでも飛ばせます。ゲーム開始後も「保存/読込/説明」の「オープニングを見る」から見直せます。<br>
-まず村人の「行動」を設定します。<br>
-食料と資材を集めながら、村の発展を目指してください。<br>
-食料と資材には保管上限があり、初期上限は400です。納屋や貯蔵庫で上限を増やせます。<br>
-村人は基本的に「行動」で設定した内容を実行しますが、<br>
-プレイヤーが別の「行動」を指示することも可能です。<br>
-村人は体力やメンタルが減少すると自動で休養します。<br>
-勤勉が高い村人ほどギリギリまで頑張る傾向にあります。<br>
+- 配布ページ（フリーゲーム夢現）: https://freegame-mugen.jp/simulation/game_15497.html
+- 年齢制限: R-15（恋愛・結婚・妊娠出産・誘惑などの表現を含みます）
+- 立ち絵・一枚絵に AI 生成イラストを使用しています。
+- 遊び方は、説明書の [`Readme.txt`](Readme.txt)（英語版は [`Readme_en.txt`](Readme_en.txt)）を参照してください。
 
-名前をクリックすると会話画面になります。<br>
-村人の話を聞いたり、行動の任命や訪問者の勧誘を行うことができます。冒険者には、資金100・期間6か月の秘宝探索クエストも依頼できます。<br>
+> **ネタバレ注意**: このリポジトリのソースコード、開発用の文書、コミット履歴には、終盤の展開を含むネタバレがあります。まだ遊んでいない人は、先に配布ページから遊ぶことをおすすめします。
 
-右下のボックスにて、行動や用語の詳細を検索することが可能です。<br>
-「スマホ仮」モードは廃止しました。PC 表示のみに対応します。<br>
+English summary: [For modders and translators](#for-modders-and-translators)
 
-農作業、醸造、漁の最中に、まれに奇妙な秘宝が見つかることがあります。<br>
-行商人は10%の確率で秘宝を持っており、資金300で購入できます。<br>
-豊かな村以降は、奴隷を連れた奴隷商人が訪れることがあります。奴隷は勧誘できませんが、資金150〜300で買い取ると村人として迎えられます。奴隷商人を勧誘・誘惑して村人にすると、奴隷は解放されます。<br>
-秘宝「告天使の絵画」は条件を満たす肉体女性へ使用でき、翌月に遺伝父不明の神秘的な妊娠をもたらします。人間として生まれる子は半神となり、聖霊の加護を得ます。<br>
-村史では、村の発展や村人の出入り、婚姻、出生、肉体交換などの主要な出来事を確認できます。<br>
-村人一覧の記録ボタンから、各人物に関わる出来事を個人記録として確認できます。塩の柱への変化・回復や、村とともに七つの災厄を越えた記録も残ります。襲撃者・訪問者・捕虜一覧では個人記録は開けません。<br>
-個人記録の「家系図」ボタンや台帳からは、祖父母から子までのつながりを家系図で確認できます。<br>
+## 改造・翻訳について
 
-1.4. その他<br>
-ローカル保存とjsonでの保存ができますが、<br>
-バージョンアップに伴いセーブファイルが使えなくなる可能性があります。
+[利用規約（`LICENSE.md`）](LICENSE.md)の範囲で、作者への連絡や許可なく改造・mod の作成・翻訳ができます。改変物を配布するときは、次の条件を守ってください（第3条）。
+
+1. 無料で配布すること。
+2. 原作が本作であること、作者が「いつしか」であること、本作の配布ページを明記すること。
+3. 作者による公式のものではないことを明記すること。
+
+作者は、改変物の動作の確認やサポートを行いません（第6条）。
+
+## 手元で動かす
+
+ビルドや依存関係のインストールは要りません。静的な HTML / CSS / JavaScript だけで動きます。
+
+JavaScript を ES モジュールで読み込んでいるため、`index.html` をファイルとして直接開くと（`file://`）、Chrome や Edge では起動しません。リポジトリの直下で簡易サーバーを立てて開いてください。
+
+```sh
+python -m http.server 8000
+```
+
+ブラウザで `http://localhost:8000/index.html` を開きます。Python がない場合は、ほかの静的サーバーでも構いません。
+
+## ファイルの構成
+
+| 場所 | 内容 |
+| --- | --- |
+| `index.html` | 画面の土台。版の表記（タイトルの `ver.x.xx`）もここにある |
+| `js/app.js` | ゲームの入口 |
+| `js/` | ゲームのロジック |
+| `js/data/` | データと文言（襲撃者、イベント、秘宝、名前など） |
+| `js/data/dialogue/` | セリフ |
+| `js/data/dictionaryData.js` | 用語辞典 |
+| `css/styles.css` | 見た目 |
+| `images/` | 画像。顔グラは `images/atlas/` のアトラス画像にまとめてある |
+| `tools/` | 配布用 zip の作成スクリプト |
+| `docs/` | 開発用の文書 |
+
+文言の多くは `js/data/` にありますが、一部はロジックのファイル（`js/*.js`）に直接書かれています。
+
+## 読む文書
+
+| 文書 | 内容 |
+| --- | --- |
+| [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md) | ゲーム内容と主要システムの全体像 |
+| [`WORLDVIEW.md`](WORLDVIEW.md) | 世界観、勢力、固有の語の方針 |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | ファイルの分け方、状態の持ち方、ターンの進み方 |
+| [`DIALOGUE_RULES.md`](DIALOGUE_RULES.md) | セリフと口調のルール |
+| [`docs/translation-guide.md`](docs/translation-guide.md) | 他の言語へ翻訳するときの指示書（英語向けの下書き） |
+| [`Readme.txt`](Readme.txt) / [`Readme_en.txt`](Readme_en.txt) | 遊び手向けの説明書（ネタバレなし）と更新履歴 |
+
+`AGENTS.md` と `CLAUDE.md` は、作者が AI エージェントと作業するための指示書です（ブランチの運用など）。改造や翻訳をする人が従う必要はありません。フォークで AI エージェントを使う場合、これらのファイルが自動で読み込まれることがあるので、自分の作業に合わせて書き換えてください。
+
+## 注意
+
+- 文字コードは UTF-8、改行は LF です。
+- 改造すると、古いセーブデータを読み込めなくなることがあります。セーブの形式（`js/saveLoad.js`、`js/classes.js` の `Village` / `Villager` のフィールド名など）に触れるときは注意してください。
+- 版ごとの変更は、`Readme.txt` の「更新履歴」にあります。
+
+## For modders and translators
+
+*Village of Bacchus* is a browser village-building SLG in which you guide the lives of villagers as Bacchus, the god of chaos. The game itself is in Japanese only.
+
+- Play or download: https://freegame-mugen.jp/simulation/game_15497.html (rated R-15; the portraits and illustrations are AI-generated)
+- **Spoiler warning**: the source code, development documents, and commit history contain spoilers, including late-game content.
+- **Terms**: see [`LICENSE.md`](LICENSE.md). You may modify, mod, and translate the game without asking. If you distribute a modified or translated version, distribute it free of charge, credit the original game, its author (Itsusika / いつしか) and its distribution page, and state that it is not official. The author does not test or support derivative versions.
+- **Running locally**: no build step is needed. Because the scripts are ES modules, opening `index.html` directly from the file system (`file://`) does not work in Chrome or Edge. Serve the repository root with a static server, for example `python -m http.server 8000`, and open `http://localhost:8000/index.html`.
+- **Where the text is**: most text is in `js/data/` (lines in `js/data/dialogue/`, glossary in `js/data/dictionaryData.js`); some is written directly in `js/*.js`.
+- **Translation guide**: [`docs/translation-guide.md`](docs/translation-guide.md) (in Japanese) describes how to handle names, gender, the glossary, and lines that cannot be translated. Most development documents are in Japanese.
+- `AGENTS.md` and `CLAUDE.md` are the author's instructions for AI coding agents. You do not need to follow them, and you can rewrite them for your own fork.
+- Keep files in UTF-8 with LF line endings.
