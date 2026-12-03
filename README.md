@@ -21,6 +21,12 @@ English summary: [For modders and translators](#for-modders-and-translators)
 
 作者は、改変物の動作の確認やサポートを行いません（第6条）。
 
+### 受け付けについて
+
+- 改造や翻訳は、このリポジトリをフォークして、各自で自由に進めてください。
+- このリポジトリでは、Issue（不具合報告・要望）とプルリクエストを受け付けていません。プルリクエストが送られても取り込みません。
+- 不具合の報告や連絡は、利用規約 第8条の連絡先（X、メール）へお願いします。返信や対応はお約束できません。
+
 ## 手元で動かす
 
 ビルドや依存関係のインストールは要りません。静的な HTML / CSS / JavaScript だけで動きます。
@@ -76,6 +82,7 @@ python -m http.server 8000
 - Play or download: https://freegame-mugen.jp/simulation/game_15497.html (rated R-15; the portraits and illustrations are AI-generated)
 - **Spoiler warning**: the source code, development documents, and commit history contain spoilers, including late-game content.
 - **Terms**: see [`LICENSE.md`](LICENSE.md). You may modify, mod, and translate the game without asking. If you distribute a modified or translated version, distribute it free of charge, credit the original game, its author (Itsusika / いつしか) and its distribution page, and state that it is not official. The author does not test or support derivative versions.
+- **Contributions**: please fork this repository and work on your own copy. This repository does not accept issues or pull requests, and pull requests will not be merged. For bug reports or other contact, use the contact details in Article 8 of [`LICENSE.md`](LICENSE.md) (X or email); a reply is not guaranteed.
 - **Running locally**: no build step is needed. Because the scripts are ES modules, opening `index.html` directly from the file system (`file://`) does not work in Chrome or Edge. Serve the repository root with a static server, for example `python -m http.server 8000`, and open `http://localhost:8000/index.html`.
 - **Where the text is**: most text is in `js/data/` (lines in `js/data/dialogue/`, glossary in `js/data/dictionaryData.js`); some is written directly in `js/*.js`.
 - **Translation guide**: [`docs/translation-guide.md`](docs/translation-guide.md) (in Japanese) describes how to handle names, gender, the glossary, and lines that cannot be translated. Most development documents are in Japanese.
