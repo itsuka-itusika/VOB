@@ -895,11 +895,7 @@ function createCombatActions(village) {
   const actions = fortifyUnits.length > 0 ? [{ type: "FORTIFY_GROUP", actors: fortifyUnits }] : [];
   // 騎射心得を持つ迎撃の者は、確率で中衛と同じ順番に射撃も行う。中衛と勇気順に並べる。
   const mountedShooters = frontUnits.filter(unit => isMountedArcher(unit, village) && Math.random() < MOUNTED_ARCHERY_CHANCE);
-  const middleActions = sortByCourage([...middleUnits, ...mountedShooters].map(unit => ({ unit, cou: unit.cou })))
-    .map(entry => middleUnits.includes(entry.unit)
-      ? { type: "COMBAT", actor: entry.unit }
-      : { type: "MOUNTED_SHOT", actor: entry.unit });
-  return actions.concat(middleActions, frontUnits.concat(cannonUnits).map(unit => {
+  function combatAction(unit) {
     const isWarLightPillar = village.currentRaid?.id === APOCALYPSE_GRAND_CRUSADE_ID &&
       village.raidTurnCount === WAR_LIGHT_PILLAR_TURN &&
       unit?.raiderType === APOCALYPSE_WAR_RAIDER_TYPE;
@@ -910,7 +906,12 @@ function createCombatActions(village) {
       ? "WAR_LIGHT_PILLAR"
       : (isConquestJudgmentLight ? "CONQUEST_JUDGMENT_LIGHT" : "COMBAT");
     return { type, actor:unit };
-  }));
+  }
+  const middleActions = sortByCourage([...middleUnits, ...mountedShooters].map(unit => ({ unit, cou: unit.cou })))
+    .map(entry => middleUnits.includes(entry.unit)
+      ? combatAction(entry.unit)
+      : { type: "MOUNTED_SHOT", actor: entry.unit });
+  return actions.concat(middleActions, frontUnits.concat(cannonUnits).map(combatAction));
 }
 
 /** 第六の災厄・6ターン目の《戦争》専用行動 */
@@ -944,7 +945,7 @@ function doWarLightPillarAction(action, village) {
   return result;
 }
 
-/** 第七の災厄・1／3ターン目の《支配》専用行動 */
+/** 第七の災厄・1／3／5ターン目の《支配》専用行動 */
 function doConquestJudgmentLightAction(action, village) {
   const actor = action.actor;
   const result = createRaidActionResult(actor);
