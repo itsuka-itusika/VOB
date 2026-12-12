@@ -57,7 +57,8 @@ and his wish to reclaim his power.
 - Settings (設定)
   Choose the mode (Normal / Goblin) and difficulty. Both apply when you start with "New Game."
   In Goblin mode, all of the starting villagers are goblins.
-  The mode cannot be changed after starting. The difficulty can be changed during play from "Change Settings" (設定変更) in the menu.
+  Use the Goblin Statue to switch modes during play. If Goblin mode is active at birth, sons of goblin fathers are born as goblins. Their potential Dexterity and Lust increase by 50%, while Charm and Ethics are halved.
+  The difficulty can be changed during play from "Change Settings" (設定変更) in the menu.
 
 ■ Opening
 In the opening, only a voice echoes over a darkened screen, and the lines are shown one section at a time.
@@ -408,3 +409,10 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 - Added dedicated speech styles and hobbies for some races
 - Added lines while working, and for visitors, captives, and more
 - Fixed the age conditions for lovers and marriage
+
+2026/12/13 ver.1.051
+- The War God miracle now lists the Blessing of Mars and physical conditions such as injuries. The Goblet miracle now lists intoxication and heavy drinkers.
+- In Goblin mode, sons of goblin fathers are born as goblins. This also applies when using the Goblin Statue to switch modes.
+- Updated the settings and dictionary entries, including the effects of Arachnid silk on weaving and traps.
+- Portraits for requests and wishes now reflect the character's age.
+- Fixed an issue that kept certain enemies from acting on schedule in late-game raids.
