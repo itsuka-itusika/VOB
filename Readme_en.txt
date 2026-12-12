@@ -416,3 +416,5 @@ Distribution page (Freegame Mugen): https://freegame-mugen.jp/simulation/game_15
 - Updated the settings and dictionary entries, including the effects of Arachnid silk on weaving and traps.
 - Portraits for requests and wishes now reflect the character's age.
 - Fixed an issue that kept certain enemies from acting on schedule in late-game raids.
+- Goblin children now have their own way of speaking at ages 4–9 and keep the Goblin speech style as they grow up, regardless of personality.
+- Added baby portraits for Goblins, Winged People, Dryads, and Equinas.

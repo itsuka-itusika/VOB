@@ -43,7 +43,18 @@ const SYSTEM_PORTRAIT_KEYS = new Set([
   ALIGNMENT_PORTRAIT_KEY,
   ...CHILD_SHADOW_PORTRAIT_KEYS
 ]);
-const BABY_PORTRAIT_KEYS = new Set([BABY_MALE_PORTRAIT_KEY, BABY_FEMALE_PORTRAIT_KEY]);
+export const RACE_BABY_KEYS = new Map([
+  ["ゴブリン", "GOBLIN_BABY.png"],
+  ["翼人", "WINGED_BABY.png"],
+  ["ドライアド", "DRYAD_BABY.png"],
+  ["エクイナ", "EQUINA_BABY.png"]
+]);
+const BABY_PORTRAIT_KEYS = new Set([BABY_MALE_PORTRAIT_KEY, BABY_FEMALE_PORTRAIT_KEY, ...RACE_BABY_KEYS.values()]);
+
+export function getBabyPortraitKey(character) {
+  return RACE_BABY_KEYS.get(character.race)
+    || (character.bodySex === "男" ? BABY_MALE_PORTRAIT_KEY : BABY_FEMALE_PORTRAIT_KEY);
+}
 const LEGACY_ARACHNID_PORTRAIT_KEY_MAP = new Map();
 LEGACY_ARACHNID_PORTRAIT_FILES.forEach((key, index) => {
   const normalizedKey = ARACHNID_PORTRAIT_FILES[index];

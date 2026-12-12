@@ -183,6 +183,11 @@ function getRandomEventMood(eventKey, kind) {
 
 export function getChildlikeRandomEventLine(character, { eventKey = null, kind = null, mood = null } = {}) {
   const tone = normalizeDialogueTone(resolveDialogueTone(character));
+  if (tone === "ゴブリン幼児") {
+    const lines = BUDDING_EVENT_LINES.goblinChild;
+    return pickDialogueLine(EVENT_LINES_BY_SPEECH_TYPE[eventKey]?.[tone]
+      || lines[mood || getRandomEventMood(eventKey, kind)] || lines.default);
+  }
   if (eventKey && isChildlikeDialogueTone(tone)) {
     const eventLine = findLineByKeys(EVENT_LINES_BY_SPEECH_TYPE[eventKey], getToneLookupKeys(tone, character));
     if (eventLine) return pickDialogueLine(eventLine);

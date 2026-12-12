@@ -11,6 +11,7 @@ export const TONE_ALIASES = {
 export const TONE_PROFILES = {
   "赤子": { family: "infant", gender: "child", fallback: ["baby", "infant", "child", "default"] },
   "無垢": { aliasOf: "赤子", family: "infant", gender: "child", fallback: ["baby", "infant", "child", "default"] },
+  "ゴブリン幼児": { family: "goblinChild", gender: "child", fallback: ["男児", "childMale", "child"] },
   "男児": { family: "childMale", gender: "male", fallback: ["childMale", "child", "male", "default"] },
   "女児": { family: "childFemale", gender: "female", fallback: ["childFemale", "child", "female", "default"] },
 
@@ -77,7 +78,10 @@ export function resolveDialogueTone(character) {
   const spiritSex = character?.spiritSex || character?.bodySex || "男";
 
   if (mindTraits.includes("無垢")) return "赤子";
-  if (mindTraits.includes("萌芽")) return spiritSex === "女" ? "女児" : "男児";
+  if (mindTraits.includes("萌芽")) {
+    if (character.speechType === "ゴブリン") return "ゴブリン幼児";
+    return spiritSex === "女" ? "女児" : "男児";
+  }
 
   return resolveWingedBanditTone(normalizeDialogueTone(character?.speechType), character) || (spiritSex === "女" ? DEFAULT_FEMALE_TONE : DEFAULT_MALE_TONE);
 }
@@ -122,7 +126,7 @@ export function getSpecialDialogueToneFallbackLines(tone) {
 
 export function isChildlikeDialogueTone(tone) {
   const normalizedTone = normalizeDialogueTone(tone);
-  return normalizedTone === "赤子" || normalizedTone === "男児" || normalizedTone === "女児";
+  return normalizedTone === "ゴブリン幼児" || normalizedTone === "赤子" || normalizedTone === "男児" || normalizedTone === "女児";
 }
 
 export function uniqueKeys(keys) {

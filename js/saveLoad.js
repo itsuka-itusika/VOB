@@ -1,6 +1,6 @@
 // saveLoad.js
 import { normalizeDifficulty } from "./domain/difficulty.js";
-import { normalizeGameMode } from "./domain/gameMode.js";
+import { GOBLIN_RACE, normalizeGameMode } from "./domain/gameMode.js";
 import { Village, Villager } from "./classes.js";
 import { determineSpeechType } from "./createVillagers.js";
 import { ACTION_NONE, isPreferredActionCandidate, refreshJobTable, setPreferredAction } from "./domain/jobTables.js";
@@ -8,7 +8,7 @@ import { getPermanentStat, hydrateStatLayersFromObject, syncEffectiveStats, sync
 import { migrateFairySpiritBodyTrait, syncGoblinSpeciesTraits, syncWolfSpeciesTraits } from "./domain/speciesTraits.js";
 import { normalizePastPortraitFiles } from "./domain/portraitHistory.js";
 import { backfillFoundingHistoryPeople, createArchiveGapHistoryEvent, HISTORY_EVENT_TYPES, normalizeHistoryEvents } from "./history.js";
-import { normalizePortraitKey } from "./data/portraitPaths.js";
+import { getBabyPortraitKey, normalizePortraitKey } from "./data/portraitPaths.js";
 import { ensureVillageFriendships, normalizeFriendshipState, normalizeRelationships } from "./relationships.js";
 import { ensureTitleState, evaluateTitles } from "./titles.js";
 import { normalizeTutorialState } from "./tutorial.js";
@@ -698,6 +698,16 @@ function finalizePersonIds(village, dataObj) {
       normalizeRelationships(person);
     }
   });
+
+  // 旧セーブでも、入れ替わり後の肉体の持ち主から生まれた時の種族をたどる。
+  const owners = new Map(activePersons.map(person => [person.id, person]));
+  for (const body of activePersons) {
+    if (body.race !== GOBLIN_RACE) continue;
+    const owner = owners.get(body.bodyOwnerId);
+    if (owner?.mindPotentialStats && owner.spiritAge < 16 && owner.reincarnatedFromId == null) {
+      owner.speechType = "ゴブリン";
+    }
+  }
 }
 
 /**
@@ -907,5 +917,6 @@ export function convertObjectToVillager(obj) {
   }
   evaluateTitles(vill, { getPermanentStat });
 
+  if (vill.bodyTraits.includes("赤子") && vill.race !== "狼") vill.portraitFile = getBabyPortraitKey(vill);
   return vill;
 }

@@ -4,6 +4,7 @@ import {
 } from "./portraitAtlas.generated.js";
 import {
   DEFAULT_PORTRAIT_KEY,
+  RACE_BABY_KEYS,
   getPortraitAssetPathForCharacter
 } from "./portraitPaths.js";
 
@@ -31,7 +32,13 @@ function escapeHtmlAttribute(value) {
     .replace(/>/g, "&gt;");
 }
 
+// 専用の赤子は左上からゴブリン、翼人、ドライアド、エクイナ。
+const BABY_SPRITES = new Map([...RACE_BABY_KEYS.values()].map((key, i) => [
+  key, { key, url: "images/atlas/race-babies.webp", cols: 2, rows: 2, col: i % 2, row: Math.floor(i / 2) }
+]));
+
 function getManifestSprite(key) {
+  if (BABY_SPRITES.has(key)) return BABY_SPRITES.get(key);
   const specialTile = SPECIAL_PORTRAIT_MAP[key];
   if (specialTile) return { key, ...specialTile, ...SPECIAL_PORTRAIT_SHEET };
 

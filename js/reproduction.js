@@ -16,8 +16,7 @@ import { addNonHousePopLimitBonus } from "./domain/buildingState.js";
 import {
   ALSEID_PORTRAIT_FILES,
   ARACHNID_PORTRAIT_FILES,
-  BABY_FEMALE_PORTRAIT_KEY,
-  BABY_MALE_PORTRAIT_KEY,
+  getBabyPortraitKey,
   CENTAUR_PORTRAIT_FILES,
   CYCLOPS_PORTRAIT_FILES,
   DRYAD_PORTRAIT_FILES,
@@ -618,7 +617,7 @@ function setChildPortrait(child) {
   }
 
   if (child.bodyAge <= 3) {
-    child.portraitFile = child.bodySex === "男" ? BABY_MALE_PORTRAIT_KEY : BABY_FEMALE_PORTRAIT_KEY;
+    child.portraitFile = getBabyPortraitKey(child);
   } else if (child.adultPortraitFile) {
     child.portraitFile = child.adultPortraitFile;
   }
@@ -1280,6 +1279,7 @@ function createNewbornChild(village, data) {
   child.adultPortraitFile = adult.portraitFile;
   // 死者の書: 意識を保ったまま転生した精神を、生まれた身体へ宿す。
   if (reincarnation) applyReincarnatedSpirit(child, reincarnation);
+  else if (child.race === GOBLIN_RACE) child.speechType = "ゴブリン";
   updateChildGrowthStage(child, village);
   return child;
 }
