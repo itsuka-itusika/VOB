@@ -220,7 +220,7 @@ export function openGameSettingsModal() {
       </div>
       <div class="gs-card is-goblin" data-gs-mode="${GAME_MODE_GOBLIN}" role="button" tabindex="0">
         <h4>ゴブリン</h4>
-        <p><b>最初の村人が全員ゴブリンになります。</b>ゴブリンの訪問者と襲撃が増え、ゴブリンを<b>捕虜にしやすく</b>なります。</p>
+        <p><b>最初の村人が全員ゴブリンになります。</b>ゴブリンの訪問者と襲撃が増え、ゴブリンを<b>捕虜にしやすく</b>なります。父がゴブリンの男児はゴブリンとして生まれ、器用・好色の素質は1.5倍、魅力・倫理は0.5倍になります。</p>
       </div>
     </div>
     <div class="gs-section">難易度</div>

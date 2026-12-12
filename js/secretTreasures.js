@@ -626,7 +626,7 @@ export const SECRET_TREASURES = [
   {
     id: GOBLIN_STATUE_SECRET_TREASURE_ID,
     name: "ゴブリンの彫像",
-    desc: "<strong>使ってもなくならない。</strong>通常の村にゴブリンの加護を与える。ゴブリンの加護のある村からそれを取り除く。",
+    desc: "<strong>使ってもなくならない。</strong>ゴブリンモードのオン・オフを切り替える。出産時に有効なら、父がゴブリンの男児はゴブリンになり、器用・好色の素質は1.5倍、魅力・倫理は0.5倍。",
     sellPrice: SECRET_TREASURE_SELL_PRICES[GOBLIN_STATUE_SECRET_TREASURE_ID],
     consumable: false,
     use: applyGoblinStatue

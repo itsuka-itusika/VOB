@@ -1,3 +1,4 @@
+import { GOBLIN_RACE, isGoblinMode } from "./domain/gameMode.js";
 import { Villager } from "./classes.js";
 import { randChoice, randInt, clampValue, randFloat } from "./util.js";
 import { getPortraitSpriteHtml } from "./data/portraitAtlas.js";
@@ -1242,14 +1243,23 @@ function giveTwinBirth(village, mother, data, twinType) {
 }
 
 /** 赤子を名前なしで生成する。名前と bodyOwner は命名確定時に入れる。 */
+// 出産時のモードと妊娠時の父の肉体で判定する。双子で共有する妊娠データは変更しない。
+const GOBLIN_SON_RATES = { dex: 1.5, chr: 0.5, eth: 0.5, sexdr: 1.5 };
+
 function createNewbornChild(village, data) {
   const child = new Villager("", data.childSex, 0);
   child.race = normalizeChildRace(data.childRace);
   child.spiritAge = 0;
   child.spiritSex = data.childSex;
   child.potentialStats = { ...data.potentialStats };
-  child.bodyPotentialStats = { ...data.potentialStats };
-  child.mindPotentialStats = { ...data.potentialStats };
+  if (isGoblinMode(village) && data.childSex === "男" && data.fatherSnapshot?.race === GOBLIN_RACE) {
+    child.race = GOBLIN_RACE;
+    for (const [stat, rate] of Object.entries(GOBLIN_SON_RATES)) {
+      child.potentialStats[stat] = clampValue(Math.round(child.potentialStats[stat] * rate), 1, 60);
+    }
+  }
+  child.bodyPotentialStats = { ...child.potentialStats };
+  child.mindPotentialStats = { ...child.potentialStats };
   const reincarnation = data.reincarnation || null;
   Object.assign(child, child.potentialStats);
   setBaseStatsFromEffective(child);

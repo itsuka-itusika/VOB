@@ -328,14 +328,15 @@ const MIRACLE_CONDITION_SORTS = {
 
 // 名前の後ろへ出す立場。捕虜・訪問者・襲撃者は同時には持たない。
 const POSITION_MIND_TRAITS = ["捕虜", "訪問者", "襲撃者"];
-// 交換の奇跡の選択リストに出す、肉体側の状態異常。重い順に並べる。
-const EXCHANGE_MIRACLE_BODY_TRAITS = [
+// 交換・戦神の奇跡の選択リストに出す、肉体側の状態異常。重い順に並べる。
+const TARGET_BODY_CONDITIONS = [
   "塩の柱", "石化", "危篤", "重体", "疫病", "負傷", "臨月", "産褥", "過労", "疲労", "飢餓", "凍え", "曝露", "毒"
 ];
 // 奇跡ごとに、選択リストとプレビューへ出す情報の種類。指定がない奇跡は種族・性別・年齢だけを出す。
 const MIRACLE_TARGET_DETAIL_KINDS = {
   "3": "cupid",
   "6": "body",
+  "7": "war",
   "11": "departure",
   "12": "exchange",
   "13": "exchange",
@@ -387,10 +388,11 @@ function getMiracleTargetDetails(person, detailKind, { forPreview = false } = {}
       mindTraits.join("・")
     ];
   }
-  if (detailKind === "exchange") {
+  if (detailKind === "exchange" || detailKind === "war") {
     return [
       `体力${Math.floor(Number(person.hp) || 0)}`,
-      pickTraits(person, "bodyTraits", EXCHANGE_MIRACLE_BODY_TRAITS).join("・")
+      ...(detailKind === "war" ? pickTraits(person, "mindTraits", ["火星の加護"]) : []),
+      pickTraits(person, "bodyTraits", TARGET_BODY_CONDITIONS).join("・")
     ];
   }
   if (detailKind === "cupid") {
@@ -406,7 +408,8 @@ function getMiracleTargetDetails(person, detailKind, { forPreview = false } = {}
   if (!sort) return [];
   return [
     `${sort.statLabel}${Math.floor(Number(person[sort.statKey]) || 0)}`,
-    getMiracleConditionTraits(person, sort).join("・")
+    getMiracleConditionTraits(person, sort).join("・"),
+    detailKind === "mind" ? pickTraits(person, "mindTraits", ["酩酊", HEAVY_DRINKER_TRAIT]).join("・") : ""
   ];
 }
 
@@ -492,9 +495,9 @@ function createMiraclePreviewRow(person) {
 }
 
 /** 交換のように、肉体の中身をすべて見せるプレビュー。 */
-function createMiracleFullPreviewPerson(person, layer) {
+function createMiracleFullPreviewPerson(person, layer, extraTraits = []) {
   const { row, details } = createMiraclePreviewRow(person);
-  const traits = Array.isArray(person[layer.traitKey]) ? person[layer.traitKey] : [];
+  const traits = [...(Array.isArray(person[layer.traitKey]) ? person[layer.traitKey] : []), ...extraTraits];
   const stats = layer.stats
     .map(([key, label]) => `${label}${Math.floor(Number(person[key]) || 0)}`)
     .join(" ");
@@ -512,6 +515,9 @@ function createMiracleTargetPreviewPerson(person, detailKind) {
 
 function createMiraclePreviewPerson(person, mid) {
   const detailKind = MIRACLE_TARGET_DETAIL_KINDS[mid] || "";
+  if (detailKind === "war") {
+    return createMiracleFullPreviewPerson(person, MIRACLE_PREVIEW_LAYERS.body, pickTraits(person, "mindTraits", ["火星の加護"]));
+  }
   if (!detailKind || isExchangeMiracle(mid)) {
     return createMiracleFullPreviewPerson(person, MIRACLE_PREVIEW_LAYERS.body);
   }
