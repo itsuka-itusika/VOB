@@ -2,6 +2,7 @@ import { getToneLookupKeys, resolveDialogueTone } from "./toneProfiles.js";
 
 export const DESPAIR_DEPARTURE_LINES = {
   "赤子": ["うぁ……うぁぁ……。"],
+  "ゴブリン幼児": ["どうせ、おれがいないほうがいいんだろ！　……追いかけてきても、もう知らんからな。"],
   "男児": ["もう、ここにはいられないよ……。ひとりでも行く。"],
   "女児": ["ごめんなさい……ここにいると、ずっと悲しいままなの。"],
   "普通Ｍ": ["もう、この村で明日を待つことはできない。世話になった。"],
